@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2 - Dasar Citra Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-image"></i>
+                <div>
+                    <h1>Pengolahan Citra Digital</h1>
+                    <p>Pertemuan 2 - Pengubahan Histogram</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="pertemuan1.html">Pertemuan 1</a></li>
+                    <li><a href="pertemuan2.html" class="active">Pertemuan 2</a></li>
+                    <li><a href="pertemuan3.html">Pertemuan 3</a></li>
+                    <li><a href="index.html#kontak"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Pertemuan 2 - Pengubahan Histogram</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <article class="materi-content">
+            <div class="materi-header">
+                <h1><i class="fas fa-file-alt"></i> Pengubahan Histogram</h1>
+                <div class="meta-info">
+                    <span><i class="far fa-calendar"></i> Diperbarui: 5 Januari 2026</span>
+                    <span><i class="far fa-clock"></i> Estimasi baca: 10 menit</span>
+                </div>
+            </div>
+
+            <section class="content-section">
+                <h2><i class="fas fa-database"></i>Histogram Equalization (Perataan Histogram)</h2>
+                <p>Tujuan: meningkatkan kontras citra dengan menyebarkan distribusi intensitas.
+
+Cara kerja: meregangkan histogram sehingga piksel terdistribusi merata di seluruh rentang.</p>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Implementasi:
+
+Grayscale: cv2.equalizeHist()
+
+RGB: equalisasi dilakukan per saluran warna (R, G, B) kemudian digabungkan kembali.</p>
+                </div>
+                <div class="image-placeholder">
+                    <i class="fas fa-image"></i>
+                    <p>Ilustrasi: Representasi matriks citra digital</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-layer-group"></i> Jenis Citra Digital</h2>
+                <div class="jenis-citra-grid">
+                    <div class="jenis-card">
+                        <div class="jenis-header rgb">
+                            <i class="fas fa-palette"></i>
+                            <h3>RGB</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Citra berwarna dengan komponen Red, Green, Blue. Setiap piksel terdiri dari tiga nilai warna yang digabungkan.</p>
+                            <ul>
+                                <li>24-bit color (8-bit per channel)</li>
+                                <li>Mendukung 16.7 juta warna</li>
+                                <li>Format umum: JPG, PNG, BMP</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header grayscale">
+                            <i class="fas fa-sliders-h"></i>
+                            <h3>Grayscale</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Citra tingkat keabuan dengan satu nilai intensitas per piksel. Rentang nilai dari hitam (0) hingga putih (255).</p>
+                            <ul>
+                                <li>8-bit grayscale (256 tingkat)</li>
+                                <li>Ukuran file lebih kecil</li>
+                                <li>Cocok untuk analisis tekstur</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header binary">
+                            <i class="fas fa-adjust"></i>
+                            <h3>Binary</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Citra hitam-putih dengan hanya dua nilai: 0 (hitam) dan 1 (putih). Digunakan untuk segmentasi dan analisis bentuk.</p>
+                            <ul>
+                                <li>1-bit per piksel</li>
+                                <li>Ukuran file paling kecil</li>
+                                <li>Digunakan untuk thresholding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-chart-line"></i> Resolusi dan Bit Depth</h2>
+                <p>Resolusi citra menunjukkan jumlah piksel penyusun gambar. Bit depth menentukan jumlah warna yang dapat ditampilkan, seperti 8-bit, 16-bit, dan 24-bit.</p>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Definisi</th>
+                                <th>Pengaruh pada Citra</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Resolusi</strong></td>
+                                <td>Jumlah piksel per satuan panjang (DPI/PPI)</td>
+                                <td>Menentukan tingkat detail citra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bit Depth</strong></td>
+                                <td>Jumlah bit yang digunakan untuk merepresentasikan warna</td>
+                                <td>Menentukan jumlah variasi warna atau tingkat keabuan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-lightbulb"></i> Konsep Penting</h3>
+                    <p>Selain jenis citra, kualitas citra digital juga dipengaruhi oleh resolusi dan bit depth. Resolusi menentukan tingkat detail citra, sedangkan bit depth menentukan jumlah variasi warna atau tingkat keabuan yang dapat ditampilkan. Pemilihan resolusi dan format citra harus disesuaikan dengan kebutuhan aplikasi agar diperoleh hasil yang optimal.</p>
+                    <p><strong>Semakin tinggi resolusi dan bit depth, semakin detail citra, namun ukuran file juga semakin besar.</strong></p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-download"></i> Materi Tambahan</h2>
+                <div class="download-section">
+                    <div class="download-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Slide Presentasi Pertemuan 2</h3>
+                            <p>PDF - 2.4 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="download-card">
+                        <i class="fas fa-file-code"></i>
+                        <div>
+                            <h3>Contoh Kode Python</h3>
+                            <p>Python Script - 15 KB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="pertemuan1.html" class="btn-nav prev">
+                    <i class="fas fa-arrow-left"></i> Pertemuan 1
+                </a>
+                <a href="pertemuan3.html" class="btn-nav next">
+                    Pertemuan 3 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3><i class="fas fa-list-ol"></i> Daftar Isi</h3>
+                <ul class="table-of-contents">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Data Image & Representasi Piksel</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Jenis Citra Digital</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Resolusi dan Bit Depth</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Materi Tambahan</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3><i class="fas fa-question-circle"></i> Pertanyaan Umum</h3>
+                <div class="faq-item">
+                    <h4>Apa perbedaan citra RGB dan Grayscale?</h4>
+                    <p>Citra RGB menggunakan 3 channel warna (Red, Green, Blue) sedangkan Grayscale hanya menggunakan 1 channel intensitas.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Bagaimana hubungan resolusi dengan ukuran file?</h4>
+                    <p>Resolusi yang lebih tinggi berarti lebih banyak piksel, sehingga ukuran file citra akan lebih besar.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3><i class="fas fa-link"></i> Tautan Terkait</h3>
+                <ul class="related-links">
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i> Tutorial OpenCV - Pengolahan Citra</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i> Digital Image Processing - Stanford</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i> Panduan MATLAB untuk Pengolahan Citra</a></li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book"></i> Pengolahan Citra Digital</h3>
+                    <p>Portal penyajian materi perkuliahan untuk mahasiswa Teknik Informatika.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="pertemuan1.html">Pertemuan 1</a></li>
+                        <li><a href="pertemuan2.html">Pertemuan 2</a></li>
+                        <li><a href="pertemuan3.html">Pertemuan 3</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-card"></i> Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pulau putri No. 2, Tangerang</p>
+                    <p><i class="fas fa-envelope"></i> pengolahan.citra@utd.ac.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 - Ahmad Zidan - UAS Pengolahan Citra Digital</p>
+                <p>Website statis untuk penyajian materi perkuliahan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 3 - Operasi Dasar Citra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-image"></i>
+                <div>
+                    <h1>Pengolahan Citra Digital</h1>
+                    <p>Pertemuan 3 - Operasi Dasar Citra</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="pertemuan1.html">Pertemuan 1</a></li>
+                    <li><a href="pertemuan2.html">Pertemuan 2</a></li>
+                    <li><a href="pertemuan3.html" class="active">Pertemuan 3</a></li>
+                    <li><a href="index.html#kontak"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Pertemuan 3 - Operasi Dasar Citra</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <article class="materi-content">
+            <div class="materi-header">
+                <h1><i class="fas fa-file-alt"></i> Operasi Dasar Citra</h1>
+                <div class="meta-info">
+                    <span><i class="far fa-calendar"></i> Diperbarui: 5 Januari 2026</span>
+                    <span><i class="far fa-clock"></i> Estimasi baca: 12 menit</span>
+                </div>
+            </div>
+
+            <section class="content-section">
+                <h2><i class="fas fa-exchange-alt"></i> Konversi Citra RGB ke Grayscale</h2>
+                <p>Konversi citra berwarna (RGB) ke citra keabuan (grayscale) adalah operasi dasar yang sering dilakukan dalam pengolahan citra. Proses ini mengurangi kompleksitas data dengan mengubah tiga channel warna menjadi satu channel intensitas.</p>
+                
+                <div class="info-box">
+                    <i class="fas fa-calculator"></i>
+                    <p><strong>Rumus konversi RGB ke Grayscale:</strong><br>
+                    Gray = 0.299 * R + 0.587 * G + 0.114 * B<br>
+                    Koefisien ini didasarkan pada sensitivitas mata manusia terhadap warna.</p>
+                </div>
+
+                <div class="code-example">
+                    <h3><i class="fas fa-code"></i> Contoh Kode Python</h3>
+                    <pre><code>import cv2
+import numpy as np
+
+# Membaca citra RGB
+image = cv2.imread('input.jpg')
+
+# Konversi ke grayscale
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Alternatif: menggunakan rumus manual
+def rgb_to_grayscale_manual(img):
+    return 0.299 * img[:,:,2] + 0.587 * img[:,:,1] + 0.114 * img[:,:,0]
+
+# Menyimpan hasil
+cv2.imwrite('output_gray.jpg', gray_image)</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-sliders-h"></i> Transformasi Citra</h2>
+                <p>Transformasi citra adalah operasi yang mengubah nilai piksel berdasarkan fungsi matematika tertentu untuk meningkatkan kualitas atau mengekstrak informasi.</p>
+                
+                <div class="jenis-citra-grid">
+                    <div class="jenis-card">
+                        <div class="jenis-header rgb">
+                            <i class="fas fa-sun"></i>
+                            <h3>Transformasi Intensitas</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Mengubah nilai intensitas piksel untuk meningkatkan kontras atau kecerahan.</p>
+                            <ul>
+                                <li>Linear transformation</li>
+                                <li>Log transformation</li>
+                                <li>Power-law (gamma) transformation</li>
+                                <li>Contrast stretching</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header grayscale">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h3>Transformasi Geometri</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Mengubah posisi spasial piksel untuk rotasi, scaling, atau translasi.</p>
+                            <ul>
+                                <li>Translation (pergeseran)</li>
+                                <li>Rotation (rotasi)</li>
+                                <li>Scaling (penskalaan)</li>
+                                <li>Shearing (pembengkokan)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header binary">
+                            <i class="fas fa-wave-square"></i>
+                            <h3>Transformasi Frekuensi</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Mengubah citra dari domain spasial ke domain frekuensi.</p>
+                            <ul>
+                                <li>Fourier Transform</li>
+                                <li>Discrete Cosine Transform</li>
+                                <li>Wavelet Transform</li>
+                                <li>Filtering di domain frekuensi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Transformasi</th>
+                                <th>Fungsi</th>
+                                <th>Rumus Dasar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Log Transform</strong></td>
+                                <td>Meningkatkan detail area gelap</td>
+                                <td>s = c * log(1 + r)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Power Transform</strong></td>
+                                <td>Gamma correction</td>
+                                <td>s = c * r^γ</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contrast Stretching</strong></td>
+                                <td>Memperlebar rentang intensitas</td>
+                                <td>s = (r - r_min) * (255/(r_max - r_min))</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-calculator"></i> Operasi Aritmatika dan Logika</h2>
+                <p>Operasi aritmatika dan logika diterapkan pada piksel citra untuk berbagai tujuan seperti blending, masking, dan enhancement.</p>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-plus-circle"></i> Operasi Aritmatika</h3>
+                    <div class="operation-grid">
+                        <div class="operation-item">
+                            <h4>Penjumlahan</h4>
+                            <p>C = A + B</p>
+                            <p class="operation-desc">Digunakan untuk image averaging (noise reduction)</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>Pengurangan</h4>
+                            <p>C = A - B</p>
+                            <p class="operation-desc">Untuk deteksi perubahan atau background subtraction</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>Perkalian</h4>
+                            <p>C = A × B</p>
+                            <p class="operation-desc">Untuk masking atau blending citra</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>Pembagian</h4>
+                            <p>C = A / B</p>
+                            <p class="operation-desc">Untuk normalisasi atau koreksi iluminasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3><i class="fas fa-project-diagram"></i> Operasi Logika</h3>
+                    <div class="operation-grid">
+                        <div class="operation-item">
+                            <h4>AND</h4>
+                            <p>C = A ∧ B</p>
+                            <p class="operation-desc">Masking area tertentu</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>OR</h4>
+                            <p>C = A ∨ B</p>
+                            <p class="operation-desc">Menggabungkan region</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>XOR</h4>
+                            <p>C = A ⊕ B</p>
+                            <p class="operation-desc">Mendeteksi perbedaan</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>NOT</h4>
+                            <p>C = ¬A</p>
+                            <p class="operation-desc">Inversi citra (negatif)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <h3><i class="fas fa-code"></i> Contoh Operasi Aritmatika dengan OpenCV</h3>
+                    <pre><code>import cv2
+import numpy as np
+
+# Membaca dua citra
+img1 = cv2.imread('image1.jpg')
+img2 = cv2.imread('image2.jpg')
+
+# Pastikan ukuran sama
+img2 = cv2.resize(img2, (img1.shape[1], img1.shape[0]))
+
+# Operasi penjumlahan
+added = cv2.add(img1, img2)
+
+# Operasi pengurangan
+subtracted = cv2.subtract(img1, img2)
+
+# Operasi blending (alpha blending)
+alpha = 0.7
+beta = 0.3
+blended = cv2.addWeighted(img1, alpha, img2, beta, 0)
+
+# Operasi logika AND
+mask = cv2.imread('mask.png', 0)
+masked = cv2.bitwise_and(img1, img1, mask=mask)</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-filter"></i> Operasi Berbasis Piksel</h2>
+                <p>Operasi yang diterapkan pada setiap piksel secara independen berdasarkan nilai piksel itu sendiri.</p>
+                
+                <div class="image-placeholder">
+                    <i class="fas fa-th-large"></i>
+                    <p>Ilustrasi: Operasi piksel demi piksel</p>
+                </div>
+
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operasi</th>
+                                <th>Deskripsi</th>
+                                <th>Rumus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Brightness Adjustment</strong></td>
+                                <td>Menambah/mengurangi kecerahan</td>
+                                <td>g(x,y) = f(x,y) + β</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contrast Adjustment</strong></td>
+                                <td>Mengubah kontras</td>
+                                <td>g(x,y) = α × f(x,y)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Image Negative</strong></td>
+                                <td>Membalik nilai intensitas</td>
+                                <td>g(x,y) = L - 1 - f(x,y)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thresholding</strong></td>
+                                <td>Binerisasi citra</td>
+                                <td>g(x,y) = {255 if f(x,y) > T else 0}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-download"></i> Materi Tambahan</h2>
+                <div class="download-section">
+                    <div class="download-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Slide Presentasi Pertemuan 3</h3>
+                            <p>PDF - 2.8 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="download-card">
+                        <i class="fas fa-file-code"></i>
+                        <div>
+                            <h3>Kode Contoh Lengkap</h3>
+                            <p>ZIP - 1.2 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="download-card">
+                        <i class="fas fa-images"></i>
+                        <div>
+                            <h3>Dataset Citra Latihan</h3>
+                            <p>ZIP - 4.5 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="pertemuan2.html" class="btn-nav prev">
+                    <i class="fas fa-arrow-left"></i> Pertemuan 2
+                </a>
+                <a href="index.html" class="btn-nav next">
+                    Kembali ke Beranda <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3><i class="fas fa-list-ol"></i> Daftar Isi</h3>
+                <ul class="table-of-contents">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Konversi RGB ke Grayscale</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Transformasi Citra</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Operasi Aritmatika & Logika</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Operasi Berbasis Piksel</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Materi Tambahan</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3><i class="fas fa-question-circle"></i> Pertanyaan Umum</h3>
+                <div class="faq-item">
+                    <h4>Apa bedanya operasi aritmatika dan logika?</h4>
+                    <p>Operasi aritmatika bekerja pada nilai numerik piksel (penjumlahan, pengurangan), sedangkan operasi logika bekerja pada nilai biner piksel (AND, OR, XOR).</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Kapan menggunakan konversi ke grayscale?</h4>
+                    <p>Ketika informasi warna tidak penting untuk analisis, atau untuk mengurangi kompleksitas komputasi sebelum pemrosesan lebih lanjut.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3><i class="fas fa-tasks"></i> Latihan Praktikum</h3>
+                <ol class="exercise-list">
+                    <li>Implementasikan konversi RGB ke grayscale</li>
+                    <li>Buat program untuk brightness adjustment</li>
+                    <li>Lakukan operasi blending dua citra</li>
+                    <li>Implementasikan image negative</li>
+                </ol>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book"></i> Pengolahan Citra Digital</h3>
+                    <p>Portal penyajian materi perkuliahan untuk mahasiswa Teknik Informatika.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="pertemuan1.html">Pertemuan 1</a></li>
+                        <li><a href="pertemuan2.html">Pertemuan 2</a></li>
+                        <li><a href="pertemuan3.html">Pertemuan 3</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-card"></i> Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pulau Putri no 2, Tangerang</p>
+                    <p><i class="fas fa-envelope"></i> pengolahan.citra@utd.ac.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 - Ahmad Zidan - UAS Pengolahan Citra Digital</p>
+                <p>Website statis untuk penyajian materi perkuliahan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

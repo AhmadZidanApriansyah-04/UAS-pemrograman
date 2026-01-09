@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1 - Histogram</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-image"></i>
+                <div>
+                    <h1>Pengolahan Citra Digital</h1>
+                    <p>Pertemuan 1 - Histogram</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="pertemuan1.html" class="active">Pertemuan 1</a></li>
+                    <li><a href="pertemuan2.html">Pertemuan 2</a></li>
+                    <li><a href="pertemuan3.html">Pertemuan 3</a></li>
+                    <li><a href="index.html#kontak"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Pertemuan 1 - Histogram</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <article class="materi-content">
+            <div class="materi-header">
+                <h1><i class="fas fa-file-alt"></i>Histogram</h1>
+                <div class="meta-info">
+                    <span><i class="far fa-calendar"></i> Diperbarui: 5 Januari 2026</span>
+                    <span><i class="far fa-clock"></i> Estimasi baca: 15 menit</span>
+                </div>
+            </div>
+
+            <section class="content-section">
+                <h2><i class="fas fa-info-circle"></i> Pengertian Histogram</h2>
+                <p>Histogram citra merupakan diagram yang menggambarkan distribusi frekuensi nilai intensitas
+piksel dalam suatu citra.</p>
+                
+                <div class="info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>Sumbu horizontal (X) menunjukkan nilai intensitas (0–255 untuk citra 8-bit), sedangkan sumbu vertikal (Y) menunjukkan jumlah piksel.</p></div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-cogs"></i> Jenis-Jenis Histogram Berdasarkan Karakteristik Citra</h2>
+                <p>Modul menjelaskan empat jenis histogram berdasarkan kondisi pencahayaan dan kontras:
+
+                    - Citra Gelap: Histogram cenderung ke kiri (intensitas rendah).
+
+
+                    - Citra Terang: Histogram cenderung ke kanan (intensitas tinggi).
+
+                    
+                    - Citra Kontras Rendah: Histogram mengumpul di rentang sempit.
+                </p>
+                
+                <div class="jenis-citra-grid">
+                    <div class="jenis-card">
+                        <div class="jenis-header rgb">
+                            <i class="fas fa-camera"></i>
+                            <h3>Akuisisi Citra</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Proses pengambilan citra dari dunia nyata menggunakan perangkat seperti kamera digital, scanner, atau sensor.</p>
+                            <ul>
+                                <li>Digital camera</li>
+                                <li>Scanner</li>
+                                <li>Medical imaging devices</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header grayscale">
+                            <i class="fas fa-laptop-code"></i>
+                            <h3>Pemrosesan</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Transformasi dan manipulasi citra untuk meningkatkan kualitas atau mengekstrak informasi.</p>
+                            <ul>
+                                <li>Image enhancement</li>
+                                <li>Image restoration</li>
+                                <li>Image compression</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="jenis-card">
+                        <div class="jenis-header binary">
+                            <i class="fas fa-eye"></i>
+                            <h3>Analisis & Output</h3>
+                        </div>
+                        <div class="jenis-body">
+                            <p>Interpretasi citra dan penyajian hasil untuk pengambilan keputusan.</p>
+                            <ul>
+                                <li>Image segmentation</li>
+                                <li>Object recognition</li>
+                                <li>Data visualization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-rocket"></i> Aplikasi Pengolahan Citra</h2>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bidang</th>
+                                <th>Aplikasi</th>
+                                <th>Contoh</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Kedokteran</strong></td>
+                                <td>Medical Imaging</td>
+                                <td>MRI, CT Scan, X-Ray analysis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Keamanan</strong></td>
+                                <td>Surveillance</td>
+                                <td>Face recognition, License plate recognition</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Industri</strong></td>
+                                <td>Quality Control</td>
+                                <td>Product inspection, Defect detection</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Remote Sensing</strong></td>
+                                <td>Satellite Imagery</td>
+                                <td>Weather forecasting, Agriculture monitoring</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-tools"></i> Tools & Software</h2>
+                <p>Beberapa software yang umum digunakan dalam pengolahan citra digital:</p>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-desktop"></i> Perangkat Lunak Populer</h3>
+                    <ul>
+                        <li><strong>MATLAB</strong> - Dengan Image Processing Toolbox</li>
+                        <li><strong>OpenCV</strong> - Library open source untuk computer vision</li>
+                        <li><strong>Python</strong> - Dengan library: PIL/Pillow, scikit-image, OpenCV-Python</li>
+                        <li><strong>Adobe Photoshop</strong> - Untuk pengolahan citra kreatif</li>
+                        <li><strong>ImageJ</strong> - Untuk analisis citra ilmiah</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-download"></i> Materi Tambahan</h2>
+                <div class="download-section">
+                    <div class="download-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Slide Presentasi Pertemuan 1</h3>
+                            <p>PDF - 3.2 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="download-card">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <h3>Referensi Buku Digital</h3>
+                            <p>PDF - 5.7 MB</p>
+                        </div>
+                        <a href="#" class="btn-download">Unduh <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="index.html" class="btn-nav prev">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+                </a>
+                <a href="pertemuan2.html" class="btn-nav next">
+                    Pertemuan 2 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3><i class="fas fa-list-ol"></i> Daftar Isi</h3>
+                <ul class="table-of-contents">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pengertian Dasar</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Sistem Pengolahan Citra</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Aplikasi Pengolahan Citra</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Tools & Software</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Materi Tambahan</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3><i class="fas fa-question-circle"></i> Pertanyaan Umum</h3>
+                <div class="faq-item">
+                    <h4>Apa itu pengolahan citra digital?</h4>
+                    <p>Pengolahan citra digital adalah proses memanipulasi dan menganalisis citra menggunakan algoritma komputer untuk meningkatkan kualitas atau mengekstrak informasi.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Mengapa pengolahan citra penting?</h4>
+                    <p>Karena banyak aplikasi modern seperti medical imaging, face recognition, dan autonomous vehicles bergantung pada teknologi pengolahan citra.</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book"></i> Pengolahan Citra Digital</h3>
+                    <p>Portal penyajian materi perkuliahan untuk mahasiswa Teknik Informatika.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="pertemuan1.html">Pertemuan 1</a></li>
+                        <li><a href="pertemuan2.html">Pertemuan 2</a></li>
+                        <li><a href="pertemuan3.html">Pertemuan 3</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-card"></i> Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl.Pulau putri No. 2, Tangerang</p>
+                    <p><i class="fas fa-envelope"></i> pengolahan.citra@utd.ac.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 - Ahmad Zidan - UAS Pengolahan Citra Digital</p>
+                <p>Website statis untuk penyajian materi perkuliahan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
